@@ -1,0 +1,14 @@
+{
+  "services": {
+    "pushover": { "enabled": false, "token": "YOUR_APP_TOKEN", "user": "YOUR_USER_KEY", "priority": 1, "sound": "" },
+    "ntfy":     { "enabled": false, "server": "https://ntfy.sh", "topic": "YOUR_SECRET_TOPIC", "token": "", "priority": 5 },
+    "telegram": { "enabled": false, "botToken": "YOUR_BOT_TOKEN", "chatId": "YOUR_CHAT_ID" },
+    "discord":  { "enabled": false, "webhookUrl": "YOUR_WEBHOOK_URL", "mention": "" },
+    "webhook":  { "enabled": false, "url": "YOUR_URL" }
+  },
+  "reminderSeconds": 45,
+  "notifyOnDrop": true,
+  "dropGraceSeconds": 30,
+  "pollSeconds": 1,
+  "processNames": [ "Wow", "WowClassic", "WowT", "WowB" ]
+}

@@ -1,0 +1,7 @@
+## Interface: 120100, 120105, 16001, 50504, 38001, 20506, 11509
+## Title: QueuePop
+## Notes: Get a notification on your phone (Pushover, ntfy, Telegram, Discord or any webhook) when your battleground queue pops. Needs the free QueuePop watcher for Windows. /qpop
+## Version: 2.0.0
+## IconTexture: Interface\Icons\INV_Misc_Eye_01
+
+Beacon.lua

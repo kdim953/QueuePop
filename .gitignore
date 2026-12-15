@@ -1,2 +1,4 @@
-# Personal Pushover keys - never commit
-Watcher/QueueWatch.config.json
+# Personal notification keys - never commit
+Watcher/QueuePop.config.json
+Watcher/*.config.json
+!Watcher/*.config.example.json

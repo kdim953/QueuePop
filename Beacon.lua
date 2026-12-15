@@ -1,9 +1,9 @@
--- Battleground Queue Pushover: paints two 8x8 pixel blocks in the top-left corner of the screen
--- that encode the battleground queue state. Watcher\QueueWatch.ps1 reads them.
+-- QueuePop: paints two 8x8 pixel blocks in the top-left corner of the screen
+-- that encode the battleground queue state. Watcher\QueuePop.ps1 reads them.
 --   queued : [blue  | yellow]
 --   popped : [magenta | cyan]   (status "confirm": the Enter / Leave Queue popup)
 --   other  : hidden
--- Keep these colours in sync with QueueWatch.ps1. Only pure 0/1 channels are used so
+-- Keep these colours in sync with QueuePop.ps1. Only pure 0/1 channels are used so
 -- the in-game Gamma setting can't shift them.
 
 local BLOCK = 8
@@ -13,7 +13,7 @@ local COLORS = {
 }
 
 -- No parent: stays visible when the UI is hidden with Alt-Z.
-local beacon = CreateFrame("Frame", "BGQueuePushoverBeacon")
+local beacon = CreateFrame("Frame", "QueuePopBeacon")
 beacon:SetFrameStrata("TOOLTIP")
 beacon:SetToplevel(true)
 beacon:SetSize(BLOCK * 2, BLOCK)
@@ -69,15 +69,16 @@ ev:SetScript("OnEvent", function(_, event)
 	Refresh()
 end)
 
-SLASH_BGQUEUEPUSHOVER1 = "/bgqp"
-SlashCmdList.BGQUEUEPUSHOVER = function(msg)
+SLASH_QUEUEPOP1 = "/qpop"
+SLASH_QUEUEPOP2 = "/queuepop"
+SlashCmdList.QUEUEPOP = function(msg)
 	msg = (msg or ""):lower():match("^%s*(.-)%s*$")
 	if msg == "test" then
 		testUntil = GetTime() + 15
 		Refresh()
 		C_Timer.After(15.1, Refresh)
-		print("|cff33ff99BG Queue Pushover|r: showing the 'popped' code for 15 seconds.")
+		print("|cff33ff99QueuePop|r: showing the 'popped' code for 15 seconds.")
 	else
-		print("|cff33ff99BG Queue Pushover|r: state = " .. (current or "idle") .. ". '/bgqp test' fakes a queue pop for 15 s.")
+		print("|cff33ff99QueuePop|r: state = " .. (current or "idle") .. ". '/qpop test' fakes a queue pop for 15 s.")
 	end
 end
