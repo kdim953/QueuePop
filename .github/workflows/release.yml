@@ -1,5 +1,6 @@
 # Push a tag (git tag 2.0.0; git push origin 2.0.0) to build the addon zip, upload it to
-# CurseForge and a GitHub Release, and attach QueuePop-Watcher-<tag>.zip to that release.
+# CurseForge and a GitHub Release, and attach QueuePop-Watcher-<tag>.zip plus Wago-named
+# per-version copies (-mists, -bcc, -forever, -classic) to that release.
 # Run it from the Actions tab for a dry run: builds both zips, uploads nothing,
 # and attaches them to the run so you can inspect them.
 name: Release
@@ -34,6 +35,17 @@ jobs:
         with:
           args: -d
 
+      # Wago (with "specify game versions" on) picks files by name: .zip = Retail, plus
+      # -mists / -bcc / -forever / -classic. One .toc covers every version, so these are
+      # renamed copies of the same addon zip. Only the GitHub Release gets them; CurseForge
+      # keeps its single multi-version file.
+      - name: Make Wago per-version copies
+        run: |
+          base=$(ls .release/QueuePop-*.zip | grep -v -- '-Watcher-' | head -n 1)
+          echo "Addon zip: $base"
+          for v in mists bcc forever classic; do cp "$base" "${base%.zip}-$v.zip"; done
+          echo "WAGO_ZIPS=$(ls ${base%.zip}-*.zip | tr '\n' ' ')" >> "$GITHUB_ENV"
+
       - name: Build the watcher zip
         run: |
           name="QueuePop-Watcher-${GITHUB_REF_NAME}.zip"
@@ -43,11 +55,11 @@ jobs:
           (cd /tmp/watcher && zip -r "$GITHUB_WORKSPACE/.release/$name" QueuePop-Watcher)
           echo "WATCHER_ZIP=.release/$name" >> "$GITHUB_ENV"
 
-      - name: Attach the watcher zip to the GitHub Release
+      - name: Attach the watcher and Wago zips to the GitHub Release
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "$GITHUB_REF_NAME" "$WATCHER_ZIP" --clobber
+        run: gh release upload "$GITHUB_REF_NAME" "$WATCHER_ZIP" $WAGO_ZIPS --clobber
 
       - name: Keep the dry-run zips
         if: github.event_name == 'workflow_dispatch'
