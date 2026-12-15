@@ -6,5 +6,6 @@
 ## IconTexture: Interface\Icons\INV_Misc_Eye_01
 ## X-License: MIT
 ## X-Website: https://github.com/kdim953/QueuePop
+## X-Curse-Project-ID: 1876033
 
 Beacon.lua
