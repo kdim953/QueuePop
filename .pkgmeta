@@ -1,0 +1,11 @@
+package-as: QueuePop
+enable-nolib-creation: no
+
+ignore:
+  - .github
+  - .gitignore
+  - .gitattributes
+  - .pkgmeta
+  - AGENTS.md
+  - Art
+  - Watcher

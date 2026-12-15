@@ -1,0 +1,59 @@
+# Push a tag (git tag 2.0.0; git push origin 2.0.0) to build the addon zip, upload it to
+# CurseForge and a GitHub Release, and attach QueuePop-Watcher-<tag>.zip to that release.
+# Run it from the Actions tab for a dry run: builds both zips, uploads nothing,
+# and attaches them to the run so you can inspect them.
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out (with history, for the changelog)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package and upload
+        if: github.event_name == 'push'
+        uses: BigWigsMods/packager@v2
+
+      - name: Package only (dry run)
+        if: github.event_name == 'workflow_dispatch'
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d
+
+      - name: Build the watcher zip
+        run: |
+          name="QueuePop-Watcher-${GITHUB_REF_NAME}.zip"
+          [ "${{ github.event_name }}" = "push" ] || name="QueuePop-Watcher-dry-run.zip"
+          mkdir -p .release /tmp/watcher/QueuePop-Watcher
+          cp Watcher/QueuePop.bat Watcher/QueuePop.ps1 Watcher/QueuePop.config.example.json LICENSE README.md /tmp/watcher/QueuePop-Watcher/
+          (cd /tmp/watcher && zip -r "$GITHUB_WORKSPACE/.release/$name" QueuePop-Watcher)
+          echo "WATCHER_ZIP=.release/$name" >> "$GITHUB_ENV"
+
+      - name: Attach the watcher zip to the GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" "$WATCHER_ZIP" --clobber
+
+      - name: Keep the dry-run zips
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: QueuePop-dry-run
+          path: .release/*.zip
+          include-hidden-files: true # .release is a dot-folder
+          if-no-files-found: error
