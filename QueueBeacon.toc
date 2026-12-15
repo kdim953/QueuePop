@@ -1,7 +1,0 @@
-## Interface: 120100, 120105, 16001, 50504, 38001, 20506, 11509
-## Title: QueueBeacon
-## Notes: Shows a tiny colour code in the top-left screen corner while you are in a battleground queue, so the QueueWatch desktop program can push a phone notification when the queue pops. /qbeacon
-## Version: 1.0.0
-## IconTexture: Interface\Icons\INV_Misc_Eye_01
-
-QueueBeacon.lua

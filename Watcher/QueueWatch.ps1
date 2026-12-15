@@ -1,5 +1,5 @@
 <#
-  QueueWatch: watches the QueueBeacon pixels in WoW's top-left corner and sends a
+  QueueWatch: watches the Battleground Queue Pushover beacon pixels in WoW's top-left corner and sends a
   Pushover notification when a battleground queue pops.
 
   QueueWatch.ps1           watch (Ctrl+C to stop)
@@ -95,7 +95,7 @@ function Send-Push($title, $message, [int]$prio = $Priority) {
 if ($Test) { Send-Push 'QueueWatch test' 'If you can read this, notifications work.'; exit 0 }
 
 # ---- beacon reading -------------------------------------------------------
-# Must match QueueBeacon.lua: two 8x8 blocks at the client area's top-left.
+# Must match Beacon.lua: two 8x8 blocks at the client area's top-left.
 $Patterns = @{ '001|110' = 'queued'; '101|011' = 'popped' }
 
 function Get-ChannelCode([uint32]$c) {
@@ -131,7 +131,7 @@ function Read-Beacon {
 }
 
 if ($Probe) {
-    Write-Log 'Probe mode, Ctrl+C to stop. Use /qbeacon test in game to fake a pop.'
+    Write-Log 'Probe mode, Ctrl+C to stop. Use /bgqp test in game to fake a pop.'
     while ($true) {
         $r = Read-Beacon
         Write-Log ("{0,-7} key={1} at={2} raw(BGR)={3} {4}" -f $r.State, $r.Key, $r.At, $r.Raw, $r.Why)

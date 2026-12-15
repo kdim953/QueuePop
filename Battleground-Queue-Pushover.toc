@@ -1,0 +1,7 @@
+## Interface: 120100, 120105, 16001, 50504, 38001, 20506, 11509
+## Title: Battleground Queue Pushover
+## Notes: Shows a tiny colour code in the top-left screen corner while you are in a battleground queue, so the QueueWatch desktop program can send a Pushover notification to your phone when the queue pops. /bgqp
+## Version: 1.1.0
+## IconTexture: Interface\Icons\INV_Misc_Eye_01
+
+Beacon.lua

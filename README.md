@@ -4,19 +4,19 @@ Get a phone notification ([Pushover](https://pushover.net)) when your WoW battle
 
 It has two parts:
 
-- **QueueBeacon** (the addon) draws two tiny 8x8 px colour blocks in the top-left corner of the screen while you are queued, and a different pair when the *Enter / Leave Queue* popup is up. Nothing is shown otherwise.
+- **Battleground Queue Pushover** (the addon) draws two tiny 8x8 px colour blocks in the top-left corner of the screen while you are queued, and a different pair when the *Enter / Leave Queue* popup is up. Nothing is shown otherwise.
 - **QueueWatch** (a Windows PowerShell script) reads those pixels once a second and sends the push. It doesn't touch the game: no key presses, no memory reading, just two screen pixels.
 
 It works with every battleground and with several queues at once, because it reads the client's battlefield queue status rather than any particular map. It doesn't cover dungeon finder queues.
 
 ## Install
 
-1. Download the repo (Code > Download ZIP) and put the folder in `World of Warcraft\<flavor>\Interface\AddOns\`. **Rename it to `QueueBeacon`** so it matches the `.toc`.
-2. `/reload` in game.
+1. Clone the repo into `World of Warcraft\<flavor>\Interface\AddOns\` (`git clone https://github.com/kdim953/Battleground-Queue-Pushover.git`). If you use Code > Download ZIP instead, rename the extracted folder from `Battleground-Queue-Pushover-main` to `Battleground-Queue-Pushover` so it matches the `.toc`.
+2. Restart WoW (a new addon folder isn't picked up by `/reload`).
 3. In pushover.net, copy your **User Key** (dashboard, top right) and create an application under **Your Applications** to get an **API Token**.
 4. Run `Watcher\QueueWatch.bat` once. It creates `Watcher\QueueWatch.config.json`. Put your token and user key in it.
 5. Run `QueueWatch.bat -Test` to send a test push.
-6. Run `QueueWatch.bat` and leave it open while you queue. Type `/qbeacon test` in game to fake a pop for 15 seconds.
+6. Run `QueueWatch.bat` and leave it open while you queue. Type `/bgqp test` in game to fake a pop for 15 seconds.
 
 ## What it sends
 
