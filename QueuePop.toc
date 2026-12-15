@@ -2,7 +2,7 @@
 ## Title: QueuePop
 ## Notes: Phone alerts when your battleground queue pops, via ntfy, Telegram, Discord, Pushover or webhook. Needs the free QueuePop Watcher (Windows). /qpop
 ## Author: kdim953
-## Version: 2.0.2
+## Version: 2.0.3
 ## IconTexture: Interface\Icons\INV_Misc_Eye_01
 ## X-License: MIT
 ## X-Website: https://github.com/kdim953/QueuePop
