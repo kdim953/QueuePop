@@ -17,5 +17,5 @@
   excludes Watcher/Art (.pkgmeta); a separate QueuePop-Watcher-<tag>.zip goes on the GitHub Release,
   which the README links to. CurseForge upload needs `## X-Curse-Project-ID` in the .toc and the
   `CF_API_KEY` repo secret, which the owner manages (never handle the token). Manual "Run workflow" = dry run.
-- Tested on WoW Forever only. The .toc lists other flavours because the API used is basic, but treat them as untested.
+- Tested on WoW Forever only. The .toc lists Midnight (Retail), Classic Era, TBC Anniversary and MoP Classic too (basic API); treat them as untested. No other flavours: the owner plays only these five.
 - Folder renames: WoW or a running watcher can hold the folder; move the contents instead.

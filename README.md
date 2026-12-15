@@ -111,7 +111,7 @@ Your keys stay in that file on your PC. Don't share it.
 ## Compatibility
 
 🟢 **WoW Forever**: tested
-🟡 **Retail, Classic Era, TBC, Wrath and MoP Classic**: the addon uses only the standard battleground queue API, so it should work, but it hasn't been tested on these yet. Reports welcome!
+🟡 **Midnight (Retail), Classic Era, TBC Anniversary and MoP Classic**: the addon uses only the standard battleground queue API, so it should work, but it hasn't been tested on these yet. Reports welcome!
 
 ---
 
